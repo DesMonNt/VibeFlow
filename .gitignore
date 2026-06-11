@@ -1,3 +1,15 @@
+# personal config
 .devcontainer
 .compose.yml
 *.yaml
+
+# python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.env
+
+# macos
+.DS_Store
