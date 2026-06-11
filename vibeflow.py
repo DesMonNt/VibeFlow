@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Agent container manager."""
+"""VibeFlow — agent container manager."""
 
 import os
 import re
@@ -22,6 +22,9 @@ resources:
   memory_gb: 8.0
   cpu_cores: 4
   agent_home_gb: 2.0  # tmpfs size for the agent's home directory
+
+# ports:
+#   - 8888  # binds to 127.0.0.1:<port>:<port>
 
 mounts:
   - host_path: ~/datasets/my-dataset
@@ -77,6 +80,8 @@ def build_compose(cfg: dict) -> dict:
         mode = "ro" if m.get("readonly", True) else "rw"
         extra_mounts.append(f"{src}:{m['container_path']}:{mode}")
 
+    ports = [f"127.0.0.1:{p}:{p}" for p in cfg.get("ports") or []]
+
     service: dict = {
         "build": str(ROOT),
         "volumes": [
@@ -96,6 +101,8 @@ def build_compose(cfg: dict) -> dict:
         "cap_drop": ["ALL"],
     }
 
+    if ports:
+        service["ports"] = ports
     if env:
         service["environment"] = env
 
@@ -129,7 +136,7 @@ def up(
     compose_cmd("up", "-d", "--build")
     typer.echo("\nContainer is up.")
     typer.echo("  VS Code  : Dev Containers → Reopen in Container")
-    typer.echo(f"  Terminal : docker compose -f {COMPOSE_OUT.name} exec ds-agent bash")
+    typer.echo(f"  Terminal : docker compose -f {COMPOSE_OUT.name} exec agent bash")
 
 
 @app.command()
@@ -143,12 +150,11 @@ def down():
 
 @app.command()
 def status():
-    """Show running container status."""
-    subprocess.run([
-        "docker", "ps",
-        "--filter", "label=com.docker.compose.service=ds-agent",
-        "--format", "table {{.Names}}\t{{.Status}}\t{{.Ports}}",
-    ])
+    """Show container status."""
+    if not COMPOSE_OUT.exists():
+        typer.echo("No active compose file found. Run 'up' first.", err=True)
+        raise typer.Exit(1)
+    compose_cmd("ps", "-a")
 
 
 @app.command()

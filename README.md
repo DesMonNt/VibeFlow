@@ -14,7 +14,7 @@
 - [VS Code](https://code.visualstudio.com/) с расширениями:
   - [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
   - [Claude Code](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)
-- Python 3.9+ на хосте (для `ctl.py`)
+- Python 3.9+ на хосте (для `vibeflow.py`)
 
 ## Подготовка
 
@@ -36,9 +36,9 @@ EOF
 
 ```bash
 pip install -r requirements.txt
-python ctl.py create-config-template
+python vibeflow.py create-config-template
 # отредактировать config.yaml
-python ctl.py up
+python vibeflow.py up
 ```
 
 После этого в VS Code: **Dev Containers: Reopen in Container**.
@@ -73,15 +73,15 @@ env:
 
 | Команда | Что делает |
 |---|---|
-| `python ctl.py up` | Генерирует `.compose.yml` и поднимает контейнер |
-| `python ctl.py down` | Останавливает контейнер |
-| `python ctl.py status` | Показывает статус контейнера |
-| `python ctl.py create-config-template` | Создаёт шаблон `config.yaml` |
+| `python vibeflow.py up` | Генерирует `.compose.yml` и поднимает контейнер |
+| `python vibeflow.py down` | Останавливает контейнер |
+| `python vibeflow.py status` | Показывает статус контейнера |
+| `python vibeflow.py create-config-template` | Создаёт шаблон `config.yaml` |
 
 Флаг `--config`/`-c` позволяет использовать произвольный конфиг:
 
 ```bash
-python ctl.py up -c ~/other-project.yaml
+python vibeflow.py up -c ~/other-project.yaml
 ```
 
 ## Безопасность
@@ -90,4 +90,4 @@ python ctl.py up -c ~/other-project.yaml
 
 ## VS Code Dev Containers
 
-После `python ctl.py up` нужно открыть эту папку в VS Code и выбрать **Dev Containers: Reopen in Container**. Расширения (Python, Pylance, Jupyter, Ruff, Claude Code) установятся автоматически. Claude Code запустится в терминале.
+После `python vibeflow.py up` нужно открыть эту папку в VS Code и выбрать **Dev Containers: Reopen in Container**. Расширения (Python, Pylance, Jupyter, Ruff, Claude Code) установятся автоматически. Claude Code запустится в терминале.
